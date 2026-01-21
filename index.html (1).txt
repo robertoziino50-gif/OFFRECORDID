@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OFF-RECORD ID // ACCESS_POINT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;800&display=swap');
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            background: #000; color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 1;
+        }
+
+        .interface {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, transparent 20%, #000 120%);
+        }
+
+        .brand-container {
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        .label-title {
+            font-size: clamp(2.5rem, 12vw, 5rem);
+            font-weight: 800;
+            font-style: italic;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            line-height: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            margin-top: 3rem;
+            padding: 20px;
+            background: #fff;
+            color: #000;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        /* Overlay di conferma stilizzato */
+        #copy-overlay {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            color: #000;
+            display: none;
+            z-index: 100;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .scanline {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(255,255,255,0.03) 50%, transparent 50%);
+            background-size: 100% 4px;
+            z-index: 5;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="copy-overlay" onclick="this.style.display='none'">
+        <h2 class="text-3xl font-black mb-2 uppercase">Email Copiata</h2>
+        <p class="text-xs tracking-widest opacity-60 mb-8 uppercase">Incollala nel tuo client mail</p>
+        <p class="text-lg font-bold mb-10">demo.subjectid@gmail.com</p>
+        <div class="text-[10px] border border-black px-8 py-3 uppercase font-black">Torna al Terminale</div>
+    </div>
+
+    <div class="scanline"></div>
+
+    <div class="interface">
+        <div class="brand-container">
+            <h1 class="label-title">OFF-RECORD ID</h1>
+            <p class="text-[9px] tracking-[0.6em] text-zinc-600 uppercase">Protocollo_Invio_Asset</p>
+            
+            <button onclick="submitProcess()" class="action-btn">
+                SUBMIT_DEMO_ID
+            </button>
+            
+            <div class="mt-12 opacity-20">
+                <p class="text-[7px] font-mono tracking-[0.3em] uppercase">
+                    Status: System_Ready // No_Logs_Active
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="matrix"></canvas>
+
+    <script>
+        const email = "demo.subjectid@gmail.com";
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const alphabet = "01ID-X_";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(0);
+
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.font = fontSize + "px 'JetBrains Mono'";
+
+            for (let i = 0; i < drops.length; i++) {
+                const char = alphabet[Math.floor(Math.random() * alphabet.length)];
+                ctx.fillStyle = Math.random() > 0.98 ? "#444" : "#111";
+                ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+
+        function submitProcess() {
+            // Tenta Mailto
+            window.location.href = "mailto:" + email + "?subject=DEMO_SUBMISSION";
+            
+            // Copia negli appunti (metodo compatibile)
+            const el = document.createElement('textarea');
+            el.value = email;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            
+            // Mostra Overlay
+            document.getElementById('copy-overlay').style.display = 'flex';
+        }
+
+        setInterval(draw, 50);
+        window.onresize = () => {
+            canvas.width = window.innerWidth; 
+            canvas.height = window.innerHeight;
+        };
+    </script>
+</body>
+</html>
+
